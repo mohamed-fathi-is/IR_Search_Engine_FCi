@@ -1,0 +1,5 @@
+1 Information retrieval is the science of searching for information in documents.
+2 Boolean retrieval models use AND, OR, and NOT operators to match documents.
+3 Positional index stores the exact word positions inside each document for phrase queries.
+4 Skip pointers speed up posting list intersection by skipping unnecessary comparisons.
+5 Soundex algorithm encodes words by their phonetic sound such as Robert and Rupert.
