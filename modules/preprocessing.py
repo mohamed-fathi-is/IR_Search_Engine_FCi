@@ -36,7 +36,10 @@ def preprocess_step_by_step(text: str) -> dict[str, object]:
     """
     lowercased = text.lower()
     tokens = re.findall(r"\b\w+\b", lowercased)
-    without_stopwords = [ord.isalpha() and word not in STOP_WORDS]
+    without_stopwords = [
+        word for word in tokens
+        if word.isalpha() and word not in STOP_WORDS and len(word) > 1
+    ]
     stemmed = [stemmer.stem(word) for word in without_stopwords]
 
     return {
