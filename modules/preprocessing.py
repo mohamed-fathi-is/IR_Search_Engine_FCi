@@ -9,7 +9,7 @@ STOP_WORDS: set[str] = {
     "say", "she", "that", "the", "their", "there", "therefore", "they",
     "this", "these", "those", "through", "to", "until", "we", "what",
     "when", "where", "which", "while", "who", "with", "would", "you",
-    "your",
+    "your", "about", "over", "under", "between",
 }
 
 stemmer = PorterStemmer()
@@ -21,8 +21,10 @@ def preprocess_text(text: str, use_stemming: bool = True) -> list[str]:
     """
     text = text.lower()
     tokens = re.findall(r"\b\w+\b", text)
-    filtered_tokens = [word for word in tokens if word not in STOP_WORDS]
-
+    filtered_tokens = [
+        word for word in tokens
+        if word.isalpha() and word not in STOP_WORDS and len(word) > 1
+    ]
     if use_stemming:
         return [stemmer.stem(word) for word in filtered_tokens]
     return filtered_tokens
@@ -34,7 +36,7 @@ def preprocess_step_by_step(text: str) -> dict[str, object]:
     """
     lowercased = text.lower()
     tokens = re.findall(r"\b\w+\b", lowercased)
-    without_stopwords = [word for word in tokens if word not in STOP_WORDS]
+    without_stopwords = [ord.isalpha() and word not in STOP_WORDS]
     stemmed = [stemmer.stem(word) for word in without_stopwords]
 
     return {
